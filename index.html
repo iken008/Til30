@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30歳までのカウントダウン</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>30歳までのカウントダウン</h1>
+            <p class="subtitle">あなたの人生のスケールを決める時間</p>
+        </header>
+
+        <!-- 生年月日入力セクション -->
+        <section class="birthday-section" id="birthdaySection">
+            <h2>生年月日を入力してください</h2>
+            <input type="date" id="birthdayInput" onkeypress="if(event.key==='Enter') setBirthday()">
+            <button onclick="setBirthday()">設定</button>
+        </section>
+
+        <!-- メインダッシュボード -->
+        <div id="mainDashboard" style="display: none;">
+
+            <!-- カウントダウン表示 -->
+            <section class="countdown-section">
+                <h2 class="countdown-title">30歳まで、あと</h2>
+
+                <!-- メインカウントダウン -->
+                <div class="countdown-main">
+                    <div class="countdown-item" id="yearsItem" style="display: none;">
+                        <span class="countdown-value" id="years">0</span>
+                        <span class="countdown-label">年</span>
+                    </div>
+                    <div class="countdown-item" id="monthsItem" style="display: none;">
+                        <span class="countdown-value" id="months">0</span>
+                        <span class="countdown-label">ヶ月</span>
+                    </div>
+                    <div class="countdown-item" id="daysItem">
+                        <span class="countdown-value" id="days">0</span>
+                        <span class="countdown-label">日</span>
+                    </div>
+                </div>
+
+                <!-- 詳細時間 -->
+                <div class="countdown-detail">
+                    <div class="countdown-item-small">
+                        <span class="countdown-value-small" id="hours">0</span>
+                        <span class="countdown-label-small">時間</span>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-item-small">
+                        <span class="countdown-value-small" id="minutes">0</span>
+                        <span class="countdown-label-small">分</span>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-item-small">
+                        <span class="countdown-value-small" id="seconds">0</span>
+                        <span class="countdown-label-small">秒</span>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">30歳までの0%が経過</p>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">残り日数</span>
+                        <span class="stat-value" id="totalDays">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">残り平日(概算)</span>
+                        <span class="stat-value" id="weekDays">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">残り週末</span>
+                        <span class="stat-value" id="weekends">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 名言セクション -->
+            <section class="quote-section">
+                <div class="quote-box">
+                    <p class="quote-text" id="quoteText"></p>
+                    <p class="quote-author" id="quoteAuthor"></p>
+                </div>
+                <button onclick="changeQuote()" class="quote-button">次の名言</button>
+            </section>
+
+            <!-- マイルストーンセクション -->
+            <section class="milestone-section">
+                <h2>マイルストーン</h2>
+                <div class="milestones" id="milestones"></div>
+            </section>
+
+            <!-- 目標リストセクション -->
+            <section class="goals-section">
+                <h2>30歳までの目標</h2>
+                <div class="goal-input-container">
+                    <input type="text" id="goalInput" placeholder="達成したい目標を入力" onkeypress="if(event.key==='Enter') addGoal()">
+                    <select id="goalCategory">
+                        <option value="キャリア">キャリア</option>
+                        <option value="スキル">スキル</option>
+                        <option value="経験">経験</option>
+                        <option value="人間関係">人間関係</option>
+                        <option value="その他">その他</option>
+                    </select>
+                    <button onclick="addGoal()">追加</button>
+                </div>
+                <div class="goals-list" id="goalsList"></div>
+            </section>
+
+            <!-- 達成記録セクション -->
+            <section class="achievements-section">
+                <h2>達成記録</h2>
+                <div class="achievement-input-container">
+                    <input type="text" id="achievementInput" placeholder="達成したことを記録" onkeypress="if(event.key==='Enter') addAchievement()">
+                    <textarea id="achievementNote" placeholder="メモ（任意）" rows="2"></textarea>
+                    <button onclick="addAchievement()">記録</button>
+                </div>
+                <div class="achievements-timeline" id="achievementsTimeline"></div>
+            </section>
+
+            <!-- 習慣トラッカーセクション -->
+            <section class="habits-section">
+                <h2>習慣トラッカー</h2>
+                <div class="habit-input-container">
+                    <input type="text" id="habitInput" placeholder="習慣名" onkeypress="if(event.key==='Enter') addHabit()">
+                    <button onclick="addHabit()">追加</button>
+                </div>
+                <div class="habits-list" id="habitsList"></div>
+            </section>
+
+            <!-- 設定リセット -->
+            <div class="reset-section">
+                <button onclick="resetApp()" class="reset-button">生年月日を変更</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
